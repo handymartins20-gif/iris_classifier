@@ -8,7 +8,7 @@ st.title("🌸 Iris Species Classifier")
 
 @st.cache_resource
 def load_model():
-    return joblib.load("Iris_model.pkl")
+    return joblib.load(r"C:\Users\HP\Desktop\Iris_model.pkl")
     
 model = load_model()
 target_names = load_iris().target_names
@@ -26,6 +26,8 @@ proba = model.predict_proba(features)[0]
 
 st.subheader("Class Prediction")
 st.success(f"**{target_names[pred].capitalize()}**")
+
+
 
 
 
