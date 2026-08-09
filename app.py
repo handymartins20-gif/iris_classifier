@@ -1,3 +1,4 @@
+import os
 import joblib
 import numpy as np
 import streamlit as st
@@ -8,8 +9,9 @@ st.title("🌸 Iris Species Classifier")
 
 @st.cache_resource
 def load_model():
-    return joblib.load(r"C:\Users\HP\Desktop\iris_model.pkl")
-    
+    model_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "iris_model.pkl")
+    return joblib.load(model_path)
+
 model = load_model()
 target_names = load_iris().target_names
 
